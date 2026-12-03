@@ -1,0 +1,39 @@
+databaseChangeLog:
+  - changeSet:
+      id: 10-test-order-fixture
+      author: tobias
+      context: "@test"
+      changes:
+        - insert:
+            tableName: orders
+            columns:
+              - column: { name: id, valueNumeric: 900001 }
+              - column: { name: customer_name, value: "Cliente de teste" }
+              - column: { name: customer_email, value: "cliente.teste@example.com" }
+              - column: { name: total_amount, valueNumeric: 49.90 }
+              - column: { name: status, value: "CREATED" }
+              - column: { name: created_at, valueDate: "2026-01-01 12:00:00" }
+              - column: { name: updated_at, valueDate: "2026-01-01 12:00:00" }
+        - insert:
+            tableName: item
+            columns:
+              - column: { name: id, valueNumeric: 900001 }
+              - column: { name: order_id, valueNumeric: 900001 }
+              - column: { name: description, value: "Livro de demonstração" }
+              - column: { name: quantity, valueNumeric: 1 }
+              - column: { name: unit_price, valueNumeric: 49.90 }
+        - insert:
+            tableName: payment
+            columns:
+              - column: { name: id, valueNumeric: 900001 }
+              - column: { name: order_id, valueNumeric: 900001 }
+              - column: { name: gateway_payment_id, value: "sandbox-payment-900001" }
+              - column: { name: provider, value: "JUNTOSEFAZ" }
+              - column: { name: method, value: "PIX" }
+              - column: { name: amount, valueNumeric: 49.90 }
+              - column: { name: currency, value: "BRL" }
+              - column: { name: status, value: "PENDING" }
+              - column: { name: gateway_status, value: "pending" }
+              - column: { name: idempotency_key, value: "test-seed-order-900001" }
+              - column: { name: created_at, valueDate: "2026-01-01 12:00:00" }
+              - column: { name: updated_at, valueDate: "2026-01-01 12:00:00" }

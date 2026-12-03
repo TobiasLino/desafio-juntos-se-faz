@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 11-add-order-owner
+      author: tobias
+      changes:
+        - addColumn:
+            tableName: orders
+            columns:
+              - column:
+                  name: owner_id
+                  type: BIGINT
+        - addForeignKeyConstraint:
+            baseTableName: orders
+            baseColumnNames: owner_id
+            constraintName: fk_orders_owner
+            referencedTableName: users
+            referencedColumnNames: id
+        - createIndex:
+            tableName: orders
+            indexName: ix_orders_owner
+            columns:
+              - column:
+                  name: owner_id
