@@ -5,6 +5,10 @@ import com.tobias.payments.config.TestPersistenceConfiguration;
 import com.tobias.payments.domain.user.User;
 import com.tobias.payments.domain.user.UserRepository;
 import com.tobias.payments.domain.user.Role;
+import com.tobias.payments.domain.order.OrderRepository;
+import com.tobias.payments.domain.order.OrderStatus;
+import com.tobias.payments.domain.payment.PaymentRepository;
+import com.tobias.payments.domain.payment.PaymentStatus;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -25,6 +29,7 @@ import java.util.regex.Pattern;
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
@@ -54,6 +59,12 @@ class OrderAndWebhookIntegrationTest {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private OrderRepository orderRepository;
+
+    @Autowired
+    private PaymentRepository paymentRepository;
+
     @BeforeEach
     void resetGateway() {
         GATEWAY.resetAll();
@@ -64,6 +75,30 @@ class OrderAndWebhookIntegrationTest {
         userRepository.findByEmail(OPERATOR_EMAIL)
                 .orElseGet(() -> userRepository.save(new User(
                         "Test Operator", OPERATOR_EMAIL, "not-used", Role.OPERATOR)));
+    }
+
+    @Test
+    void liquibaseSeedsDemoClientsOrdersAndPaymentStates() {
+        assertEquals(Role.CLIENT,
+                userRepository.findByEmail("ana.souza.demo@example.com").orElseThrow().getRole());
+        assertEquals(Role.CLIENT,
+                userRepository.findByEmail("bruno.costa.demo@example.com").orElseThrow().getRole());
+        assertEquals(Role.CLIENT,
+                userRepository.findByEmail("carla.mendes.demo@example.com").orElseThrow().getRole());
+
+        var anaOrders = orderRepository.findAllByOwner_Email("ana.souza.demo@example.com");
+        assertEquals(2, anaOrders.size());
+        assertEquals(OrderStatus.CREATED,
+                orderRepository.findById(910001L).orElseThrow().getStatus());
+        assertEquals(2, orderRepository.findById(910001L).orElseThrow().getItems().size());
+        assertEquals(OrderStatus.PAID,
+                orderRepository.findById(910002L).orElseThrow().getStatus());
+        assertEquals(OrderStatus.CANCELED,
+                orderRepository.findById(910004L).orElseThrow().getStatus());
+        assertEquals(PaymentStatus.APPROVED, paymentRepository
+                .findFirstByOrderIdOrderByCreatedAtDesc(910002L).orElseThrow().getStatus());
+        assertEquals(PaymentStatus.CANCELED, paymentRepository
+                .findFirstByOrderIdOrderByCreatedAtDesc(910004L).orElseThrow().getStatus());
     }
 
     @AfterAll

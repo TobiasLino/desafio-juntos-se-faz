@@ -5,3 +5,5 @@ databaseChangeLog:
       file: db/changelog/changelog-2-data.yaml
   - include:
       file: db/changelog/changelog-3-order-owner.yaml
+  - include:
+      file: db/changelog/changelog-4-demo-data.yaml

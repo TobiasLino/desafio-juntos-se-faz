@@ -1,0 +1,183 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20-seed-demo-users-orders-and-payments
+      author: tobias
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: id, valueNumeric: 910001 }
+              - column: { name: name, value: "Ana Souza" }
+              - column: { name: email, value: "ana.souza.demo@example.com" }
+              - column: { name: password, value: "$2a$10$4uPXFCXzVReLAJddKup.uuxg.i54IvRdnS84Crp6gPPhTfWkh.i.K" }
+              - column: { name: role, value: "CLIENT" }
+              - column: { name: created_at, valueDate: "2026-12-01 09:00:00" }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: id, valueNumeric: 910002 }
+              - column: { name: name, value: "Bruno Costa" }
+              - column: { name: email, value: "bruno.costa.demo@example.com" }
+              - column: { name: password, value: "$2a$10$atUx2lNPhYzm1wqDWc1KiOii9ILJONlo04cghHYpbCYGn56aBrzBi" }
+              - column: { name: role, value: "CLIENT" }
+              - column: { name: created_at, valueDate: "2026-12-01 09:15:00" }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: id, valueNumeric: 910003 }
+              - column: { name: name, value: "Carla Mendes" }
+              - column: { name: email, value: "carla.mendes.demo@example.com" }
+              - column: { name: password, value: "$2a$10$XkKVoPyP0V6Ar5YkLgGwPu6USob0uSl/qHKYQOk2amkCLsjY2FsA6" }
+              - column: { name: role, value: "CLIENT" }
+              - column: { name: created_at, valueDate: "2026-12-01 09:30:00" }
+
+        - insert:
+            tableName: orders
+            columns:
+              - column: { name: id, valueNumeric: 910001 }
+              - column: { name: owner_id, valueNumeric: 910001 }
+              - column: { name: customer_name, value: "Ana Souza" }
+              - column: { name: customer_email, value: "ana.souza.demo@example.com" }
+              - column: { name: total_amount, valueNumeric: 59.90 }
+              - column: { name: status, value: "CREATED" }
+              - column: { name: created_at, valueDate: "2026-12-01 10:00:00" }
+              - column: { name: updated_at, valueDate: "2026-12-01 10:00:00" }
+        - insert:
+            tableName: orders
+            columns:
+              - column: { name: id, valueNumeric: 910002 }
+              - column: { name: owner_id, valueNumeric: 910001 }
+              - column: { name: customer_name, value: "Ana Souza" }
+              - column: { name: customer_email, value: "ana.souza.demo@example.com" }
+              - column: { name: total_amount, valueNumeric: 89.90 }
+              - column: { name: status, value: "PAID" }
+              - column: { name: created_at, valueDate: "2026-12-01 10:30:00" }
+              - column: { name: updated_at, valueDate: "2026-12-01 10:32:00" }
+        - insert:
+            tableName: orders
+            columns:
+              - column: { name: id, valueNumeric: 910003 }
+              - column: { name: owner_id, valueNumeric: 910002 }
+              - column: { name: customer_name, value: "Bruno Costa" }
+              - column: { name: customer_email, value: "bruno.costa.demo@example.com" }
+              - column: { name: total_amount, valueNumeric: 34.90 }
+              - column: { name: status, value: "CREATED" }
+              - column: { name: created_at, valueDate: "2026-12-02 11:15:00" }
+              - column: { name: updated_at, valueDate: "2026-12-02 11:15:00" }
+        - insert:
+            tableName: orders
+            columns:
+              - column: { name: id, valueNumeric: 910004 }
+              - column: { name: owner_id, valueNumeric: 910003 }
+              - column: { name: customer_name, value: "Carla Mendes" }
+              - column: { name: customer_email, value: "carla.mendes.demo@example.com" }
+              - column: { name: total_amount, valueNumeric: 24.90 }
+              - column: { name: status, value: "CANCELED" }
+              - column: { name: created_at, valueDate: "2026-12-02 14:45:00" }
+              - column: { name: updated_at, valueDate: "2026-12-02 15:00:00" }
+
+        - insert:
+            tableName: item
+            columns:
+              - column: { name: id, valueNumeric: 911001 }
+              - column: { name: order_id, valueNumeric: 910001 }
+              - column: { name: description, value: "Guia de organização financeira" }
+              - column: { name: quantity, valueNumeric: 1 }
+              - column: { name: unit_price, valueNumeric: 39.90 }
+        - insert:
+            tableName: item
+            columns:
+              - column: { name: id, valueNumeric: 911002 }
+              - column: { name: order_id, valueNumeric: 910001 }
+              - column: { name: description, value: "Planilha de orçamento pessoal" }
+              - column: { name: quantity, valueNumeric: 1 }
+              - column: { name: unit_price, valueNumeric: 20.00 }
+        - insert:
+            tableName: item
+            columns:
+              - column: { name: id, valueNumeric: 911003 }
+              - column: { name: order_id, valueNumeric: 910002 }
+              - column: { name: description, value: "Curso introdutório de investimentos" }
+              - column: { name: quantity, valueNumeric: 1 }
+              - column: { name: unit_price, valueNumeric: 89.90 }
+        - insert:
+            tableName: item
+            columns:
+              - column: { name: id, valueNumeric: 911004 }
+              - column: { name: order_id, valueNumeric: 910003 }
+              - column: { name: description, value: "E-book de planejamento financeiro" }
+              - column: { name: quantity, valueNumeric: 1 }
+              - column: { name: unit_price, valueNumeric: 34.90 }
+        - insert:
+            tableName: item
+            columns:
+              - column: { name: id, valueNumeric: 911005 }
+              - column: { name: order_id, valueNumeric: 910004 }
+              - column: { name: description, value: "Checklist de finanças pessoais" }
+              - column: { name: quantity, valueNumeric: 1 }
+              - column: { name: unit_price, valueNumeric: 24.90 }
+
+        - insert:
+            tableName: payment
+            columns:
+              - column: { name: id, valueNumeric: 912001 }
+              - column: { name: order_id, valueNumeric: 910001 }
+              - column: { name: gateway_payment_id, value: "demo-payment-910001" }
+              - column: { name: provider, value: "JUNTOSEFAZ" }
+              - column: { name: method, value: "PIX" }
+              - column: { name: amount, valueNumeric: 59.90 }
+              - column: { name: currency, value: "BRL" }
+              - column: { name: status, value: "PENDING" }
+              - column: { name: gateway_status, value: "pending" }
+              - column: { name: pix_code, value: "DEMO-PIX-NOT-PAYABLE-910001" }
+              - column: { name: idempotency_key, value: "demo-order-910001" }
+              - column: { name: created_at, valueDate: "2026-12-01 10:00:00" }
+              - column: { name: updated_at, valueDate: "2026-12-01 10:00:00" }
+        - insert:
+            tableName: payment
+            columns:
+              - column: { name: id, valueNumeric: 912002 }
+              - column: { name: order_id, valueNumeric: 910002 }
+              - column: { name: gateway_payment_id, value: "demo-payment-910002" }
+              - column: { name: provider, value: "JUNTOSEFAZ" }
+              - column: { name: method, value: "PIX" }
+              - column: { name: amount, valueNumeric: 89.90 }
+              - column: { name: currency, value: "BRL" }
+              - column: { name: status, value: "APPROVED" }
+              - column: { name: gateway_status, value: "approved" }
+              - column: { name: pix_code, value: "DEMO-PIX-NOT-PAYABLE-910002" }
+              - column: { name: idempotency_key, value: "demo-order-910002" }
+              - column: { name: paid_at, valueDate: "2026-12-01 10:32:00" }
+              - column: { name: created_at, valueDate: "2026-12-01 10:30:00" }
+              - column: { name: updated_at, valueDate: "2026-12-01 10:32:00" }
+        - insert:
+            tableName: payment
+            columns:
+              - column: { name: id, valueNumeric: 912003 }
+              - column: { name: order_id, valueNumeric: 910003 }
+              - column: { name: gateway_payment_id, value: "demo-payment-910003" }
+              - column: { name: provider, value: "JUNTOSEFAZ" }
+              - column: { name: method, value: "PIX" }
+              - column: { name: amount, valueNumeric: 34.90 }
+              - column: { name: currency, value: "BRL" }
+              - column: { name: status, value: "PENDING" }
+              - column: { name: gateway_status, value: "pending" }
+              - column: { name: pix_code, value: "DEMO-PIX-NOT-PAYABLE-910003" }
+              - column: { name: idempotency_key, value: "demo-order-910003" }
+              - column: { name: created_at, valueDate: "2026-12-02 11:15:00" }
+              - column: { name: updated_at, valueDate: "2026-12-02 11:15:00" }
+        - insert:
+            tableName: payment
+            columns:
+              - column: { name: id, valueNumeric: 912004 }
+              - column: { name: order_id, valueNumeric: 910004 }
+              - column: { name: gateway_payment_id, value: "demo-payment-910004" }
+              - column: { name: provider, value: "JUNTOSEFAZ" }
+              - column: { name: method, value: "PIX" }
+              - column: { name: amount, valueNumeric: 24.90 }
+              - column: { name: currency, value: "BRL" }
+              - column: { name: status, value: "CANCELED" }
+              - column: { name: gateway_status, value: "cancelled" }
+              - column: { name: idempotency_key, value: "demo-order-910004" }
+              - column: { name: created_at, valueDate: "2026-12-02 14:45:00" }
+              - column: { name: updated_at, valueDate: "2026-12-02 15:00:00" }

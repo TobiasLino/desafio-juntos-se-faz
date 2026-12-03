@@ -72,6 +72,8 @@ docker compose up -d --build
 
 O Liquibase cria o schema automaticamente. A API fica disponível em `http://localhost:8080` e o Swagger UI em `http://localhost:8080/swagger-ui/index.html`. Consulte os logs com `docker compose logs -f payments-api` e encerre os containers com `docker compose down`.
 
+Na inicialização, o Liquibase também carrega dados fictícios de demonstração: três clientes e quatro pedidos com diferentes estados de pedido e pagamento. Os registros usam identificadores e códigos Pix demonstrativos, não cobranças reais. O changelog cria somente usuários `CLIENT`; o único operador continua sendo provisionado pela configuração `OPERATOR_EMAIL` e `OPERATOR_PASSWORD` do `.env`.
+
 Para executar os testes sem instalar ferramentas Java localmente:
 
 ```bash
