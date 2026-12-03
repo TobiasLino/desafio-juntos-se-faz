@@ -1,3 +1,58 @@
 spring:
   application:
     name: payments
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://postgres:5432/payments}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:payments}
+    password: ${DB_PASSWORD:payments}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  mvc:
+    problemdetails:
+      enabled: true
+jwt:
+  secret: ${JWT_SECRET}
+  expiration-seconds: ${JWT_EXPIRATION_SECONDS:3600}
+
+payment:
+  gateway:
+    base-url: ${PAYMENT_GATEWAY_BASE_URL:https://www.juntosefaz.com.br/gateway/api/v1}
+    token: ${PAYMENT_GATEWAY_TOKEN}
+    connect-timeout: ${PAYMENT_GATEWAY_CONNECT_TIMEOUT:2s}
+    read-timeout: ${PAYMENT_GATEWAY_READ_TIMEOUT:5s}
+    webhook-secret: ${PAYMENT_GATEWAY_WEBHOOK_SECRET:}
+
+resilience4j:
+  retry:
+    instances:
+      paymentGateway:
+        max-attempts: 3
+        wait-duration: 300ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        retry-exceptions:
+          - com.tobias.payments.infra.exception.PaymentGatewayException$Transient
+          - org.springframework.web.client.ResourceAccessException
+  circuitbreaker:
+    instances:
+      paymentGateway:
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        record-exceptions:
+          - com.tobias.payments.infra.exception.PaymentGatewayException$Transient
+          - org.springframework.web.client.ResourceAccessException
+        ignore-exceptions:
+          - com.tobias.payments.infra.exception.PaymentGatewayException$Rejected
+
+app:
+  operator:
+    email: ${OPERATOR_EMAIL:}
+    password: ${OPERATOR_PASSWORD:}
