@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:payments_test_${random.int};MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    contexts: test
+  mvc:
+    problemdetails:
+      enabled: true
+jwt:
+  secret: test-only-secret-key-with-at-least-32-bytes
+  expiration-seconds: 3600
+payment:
+  gateway:
+    base-url: http://localhost:18089
+    token: test-token
+    connect-timeout: 1s
+    read-timeout: 2s
+    webhook-secret: test-webhook-secret
+app:
+  operator:
+    email: ""
+    password: ""
